@@ -1,0 +1,19 @@
+{
+  "name": "nduthi-backend",
+  "private": true,
+  "workspaces": [
+    "services/pricing",
+    "services/ride",
+    "services/dispatch",
+    "functions"
+  ],
+  "scripts": {
+    "test": "npm --workspace functions test",
+    "build": "npm --workspace functions run build",
+    "test:rules": "tsx --test tests/firestore-rules.test.ts"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "tsx": "^4.23.15"
+  }
+}

@@ -1,0 +1,4 @@
+storeFile=/absolute/path/to/nduthi-release.keystore
+storePassword=replace-with-store-password
+keyAlias=nduthi-release
+keyPassword=replace-with-key-password

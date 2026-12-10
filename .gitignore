@@ -45,3 +45,12 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/build/
+
+# Backend
+backend/node_modules/
+backend/functions/dist/
+*.log
+android/key.properties
+*.jks
+*.keystore
