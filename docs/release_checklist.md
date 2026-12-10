@@ -6,6 +6,10 @@
 - Create a release keystore and copy `android/key.properties.example` to
   `android/key.properties`.
 - Restrict the Android Maps key to the production package and Maps APIs.
+- Restrict the Firebase Android API key to the production package and
+  authorized signing certificates.
+- Register the production apps with Firebase App Check and enforce it for
+  Firestore and Cloud Functions.
 - Upload the release signing key and configure Play App Signing.
 - Run `flutter build appbundle --release`.
 - Test the bundle on a physical Android device.

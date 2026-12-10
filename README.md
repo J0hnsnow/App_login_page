@@ -36,6 +36,10 @@ backend services without coupling them to presentation widgets.
    flutter run --dart-define=GOOGLE_MAPS_API_KEY=your_restricted_maps_key
    ```
 
+7. Register the Android and iOS apps in Firebase App Check. Use debug
+   providers for development and Play Integrity/App Attest for release builds.
+   Enforce App Check in Firebase Console for Firestore and Cloud Functions.
+
 The ride client uses callable Firebase Functions and live Firestore snapshots.
 The backend is structured as independently packageable services:
 
@@ -51,6 +55,7 @@ The backend is structured as independently packageable services:
 3. Deploy with `firebase deploy --only functions,firestore:rules`.
 4. Provision driver documents through a trusted admin process; client users
    cannot create or modify driver records.
+5. Enforce App Check for Firestore and Cloud Functions in Firebase Console.
 
 Run backend checks from `backend`:
 

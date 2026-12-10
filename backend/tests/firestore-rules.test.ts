@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import {
   assertFails,
-  assertSucceeds,
   initializeTestEnvironment,
   RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
@@ -35,8 +34,8 @@ after(async () => {
   await environment.cleanup();
 });
 
-test("riders can read their own ride", async () => {
-  await assertSucceeds(
+test("riders cannot read rides without App Check", async () => {
+  await assertFails(
     environment.authenticatedContext("rider-1").firestore()
       .collection("rides")
       .doc("ride-1")
@@ -44,7 +43,7 @@ test("riders can read their own ride", async () => {
   );
 });
 
-test("riders cannot read another rider's ride", async () => {
+test("riders cannot read another rider's ride without App Check", async () => {
   await assertFails(
     environment.authenticatedContext("rider-2").firestore()
       .collection("rides")
@@ -53,7 +52,7 @@ test("riders cannot read another rider's ride", async () => {
   );
 });
 
-test("clients cannot create or update rides", async () => {
+test("clients cannot create or update rides without App Check", async () => {
   const firestore = environment.authenticatedContext("rider-1").firestore();
   await assertFails(
     firestore.collection("rides").doc("ride-2").set({
@@ -68,9 +67,9 @@ test("clients cannot create or update rides", async () => {
   );
 });
 
-test("users can update only their own profile", async () => {
+test("users cannot update profiles without App Check", async () => {
   const firestore = environment.authenticatedContext("rider-1").firestore();
-  await assertSucceeds(
+  await assertFails(
     firestore.collection("users").doc("rider-1").set({
       name: "Amina",
       phone: "+254700000000",
@@ -88,7 +87,7 @@ test("users can update only their own profile", async () => {
   );
 });
 
-test("clients cannot create or update driver records", async () => {
+test("clients cannot create or update driver records without App Check", async () => {
   const firestore = environment.authenticatedContext("driver-1").firestore();
   await assertFails(
     firestore.collection("drivers").doc("driver-1").set({

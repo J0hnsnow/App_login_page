@@ -2,8 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null
+      allow read: if request.app != null
+        && request.auth != null
+        && request.auth.uid == uid;
+      allow create, update: if request.app != null
+        && request.auth != null
         && request.auth.uid == uid
         && request.resource.data.keys().hasOnly([
           'name',
@@ -17,7 +20,8 @@ service cloud.firestore {
     }
 
     match /rides/{rideId} {
-      allow read: if request.auth != null
+      allow read: if request.app != null
+        && request.auth != null
         && (
           resource.data.riderId == request.auth.uid
           || resource.data.assignedDriverId == request.auth.uid
@@ -26,7 +30,9 @@ service cloud.firestore {
     }
 
     match /drivers/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if request.app != null
+        && request.auth != null
+        && request.auth.uid == uid;
       allow create, update, delete: if false;
     }
 

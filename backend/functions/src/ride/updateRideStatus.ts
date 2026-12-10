@@ -8,7 +8,11 @@ const allowedTransitions = new Map([
 ]);
 
 export const updateRideStatus = onCall(
-  { region: "us-central1" },
+  {
+    region: "us-central1",
+    enforceAppCheck: true,
+    consumeAppCheckToken: true,
+  },
   async (request) => {
     if (!request.auth) {
       throw new HttpsError("unauthenticated", "Sign in as a driver.");

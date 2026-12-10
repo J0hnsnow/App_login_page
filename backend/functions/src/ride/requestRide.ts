@@ -4,7 +4,11 @@ import { calculateFare } from "@nduthi/pricing-service";
 import { distanceKm } from "@nduthi/dispatch-service";
 import { validateRideRequest } from "@nduthi/ride-service";
 
-export const requestRide = onCall({ region: "us-central1" }, async (request) => {
+export const requestRide = onCall({
+  region: "us-central1",
+  enforceAppCheck: true,
+  consumeAppCheckToken: true,
+}, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "Sign in to request a ride.");
   }

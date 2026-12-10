@@ -50,6 +50,7 @@ dependencies:
   cloud_functions: ^7.1.0
   firebase_crashlytics: ^6.1.0
   firebase_analytics: ^13.1.0
+  firebase_app_check: ^0.5.2
 
 dev_dependencies:
   flutter_test:

@@ -1,7 +1,11 @@
 import { getFirestore, Timestamp } from "firebase-admin/firestore";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 
-export const acceptRide = onCall({ region: "us-central1" }, async (request) => {
+export const acceptRide = onCall({
+  region: "us-central1",
+  enforceAppCheck: true,
+  consumeAppCheckToken: true,
+}, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "Sign in as a driver.");
   }
